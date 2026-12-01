@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import type { Facts } from "./content";
 import type { Copy } from "./copy";
 import { onFirstReveal, prefersReducedMotion, stagger, trackSpotlight } from "./motion";
 
@@ -198,7 +199,7 @@ function AboutCard({
   );
 }
 
-export function About({ c }: { c: Copy }) {
+export function About({ c, facts }: { c: Copy; facts: Facts }) {
   return (
     <section id="about" className="section about va-section snap">
       <div className="va-layout">
@@ -234,16 +235,16 @@ export function About({ c }: { c: Copy }) {
             <AboutCard
               index={1}
               className="va-experience"
-              target={20}
+              target={facts.years}
               suffix="+"
               title={c.aboutYearsTitle}
               text={c.aboutYearsText}
-              watermark="20+"
+              watermark={`${facts.years}+`}
             />
             <AboutCard
               index={2}
               className="va-projects"
-              target={110}
+              target={facts.projects}
               suffix="+"
               title={c.projectsTitle}
               text={c.projectsText}
@@ -251,7 +252,7 @@ export function About({ c }: { c: Copy }) {
             <AboutCard
               index={3}
               className="va-resources"
-              target={3}
+              target={facts.areas}
               suffix=""
               title={c.resourcesTitle}
               text={c.resourcesText}

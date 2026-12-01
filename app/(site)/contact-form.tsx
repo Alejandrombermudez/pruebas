@@ -7,11 +7,18 @@ import { stagger } from "./motion";
 
 const CONTACT_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
-const WHATSAPP_NUMBER = "573183323640";
 
 type Status = "idle" | "sending" | "sent" | "error" | "rateLimited";
 
-export default function Contact({ c, language }: { c: Copy; language: Language }) {
+export default function Contact({
+  c,
+  language,
+  whatsapp,
+}: {
+  c: Copy;
+  language: Language;
+  whatsapp: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const sending = status === "sending";
 
@@ -111,7 +118,7 @@ export default function Contact({ c, language }: { c: Copy; language: Language }
     }
   }
 
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(c.whatsappMessage)}`;
+  const whatsappHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(c.whatsappMessage)}`;
 
   return (
     <section id="contact" className="section contact snap">

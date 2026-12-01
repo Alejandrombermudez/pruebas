@@ -1,0 +1,25 @@
+{
+  "name": "vireo-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "check": "sanity schemas validate && tsc --noEmit",
+    "content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/make-content.mts",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/locale-es-es": "^1.2.39",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19.3.3",
+    "typescript": "^5"
+  }
+}

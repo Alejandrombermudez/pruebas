@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { COPY, LANGUAGES } from "./copy";
+import type { SiteContent } from "./content";
+import { LANGUAGES } from "./copy";
 import type { Language } from "./copy";
 import Contact from "./contact-form";
 import HeroAnimation from "./hero-animation";
@@ -39,7 +40,7 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => unknown;
 };
 
-export default function Site() {
+export default function Site({ content }: { content: SiteContent }) {
   const [language, chooseLanguage] = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<string>("home");
@@ -50,7 +51,7 @@ export default function Site() {
   const clickLock = useRef(false);
   const clickTimer = useRef<number | undefined>(undefined);
 
-  const c = COPY[language];
+  const c = content.copy[language];
 
   useScrollReveal();
   useSectionWheel();
@@ -302,9 +303,9 @@ export default function Site() {
         </section>
 
         <Services c={c} />
-        <About c={c} />
+        <About c={c} facts={content.facts} />
         <Experience c={c} />
-        <Contact c={c} language={language} />
+        <Contact c={c} language={language} whatsapp={content.facts.whatsapp} />
       </main>
 
       <footer>

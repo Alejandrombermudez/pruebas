@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // El panel de Sanity es un proyecto aparte, con su propia configuración.
+    "studio/**",
   ]),
 ]);
 
