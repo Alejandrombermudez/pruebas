@@ -6,16 +6,14 @@ en EN/IT/ES, con logo animado en partículas y formulario vía Web3Forms.
 
 Rutas:
 
-- `/` — página "Coming Soon" (cuenta regresiva al 1 de enero de 2027).
-- `/preview` — el sitio completo. No tiene enlace desde `/` y lleva `noindex`: solo
-  se accede conociendo la ruta.
+- `/` — el sitio completo.
+- `/preview` — dirección usada antes del lanzamiento; redirige a `/`.
 
-En `/preview`, en escritorio cada gesto de rueda o touchpad lleva a la sección siguiente
+La página "Coming Soon" se retiró con el lanzamiento y sigue en el historial de Git.
+
+En escritorio, cada gesto de rueda o touchpad lleva a la sección siguiente
 (`useSectionWheel` en `motion.ts`, más `scroll-snap` en CSS), con puntos de navegación a la
 derecha. Las animaciones de entrada usan `[data-reveal]` y se desactivan con "reducir movimiento".
-
-Cada ruta tiene su propio layout raíz (`app/(coming-soon)` y `app/(site)`), así que sus
-estilos no se mezclan; navegar entre ellas recarga la página.
 
 ## Desarrollo
 
@@ -33,11 +31,10 @@ producción (normalmente `main`) es la que sirve el dominio.
 
 ## Estructura
 
-- `app/(coming-soon)/` — página Coming Soon (componente, textos y estilos)
-- `app/(site)/preview/site.tsx` — cabecera, menú, idioma, secciones y pie
-- `app/(site)/preview/sections.tsx` — Servicios, About (contadores) y Experiencia
-- `app/(site)/preview/contact-form.tsx` — formulario de contacto y botón de WhatsApp
-- `app/(site)/preview/hero-animation.tsx` + `hero-points.ts` — logo animado en canvas
-- `app/(site)/preview/copy.ts` — textos del sitio en los tres idiomas
+- `app/(site)/site.tsx` — cabecera, menú, idioma, secciones y pie
+- `app/(site)/sections.tsx` — Servicios, About (contadores) y Experiencia
+- `app/(site)/contact-form.tsx` — formulario de contacto y botón de WhatsApp
+- `app/(site)/hero-animation.tsx` + `hero-points.ts` — logo animado en canvas
+- `app/(site)/copy.ts` — textos del sitio en los tres idiomas
 - `app/(site)/globals.css` — estilos del sitio (paleta Vireo)
 - `app/fonts.ts` y `app/fonts/` — Open Sauce Sans (licencia OFL)

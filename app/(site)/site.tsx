@@ -309,7 +309,7 @@ export default function Site() {
 
       <footer>
         <p id="copyright">
-          © 2026 Vireo {c.rights}
+          © 2027 Vireo {c.rights}
         </p>
       </footer>
     </>

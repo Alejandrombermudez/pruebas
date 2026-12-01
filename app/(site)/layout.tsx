@@ -6,8 +6,9 @@ export const metadata: Metadata = {
   title: "Vireo | smart by nature",
   description:
     "Industrial automation, commissioning, robotics and smart manufacturing. Vireo — smart by nature.",
-  // Vista previa privada: sin enlace desde el Coming Soon y fuera de los buscadores.
-  robots: { index: false, follow: false },
+  metadataBase: new URL("https://www.vireo-latam.com"),
+  // El idioma va en ?lang=: para los buscadores todas las variantes son la misma página.
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
